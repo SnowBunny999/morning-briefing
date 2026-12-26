@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>📈 财经早报 · 2026-12-26</title>
+<style>
+  :root { --bg:#0f1420; --card:#1a2233; --fg:#e8edf5; --muted:#9aa7bd; --accent:#4f8cff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+         line-height:1.75; padding:60px 14px 90px; -webkit-text-size-adjust:100%; }
+  .bar { position:fixed; top:0; left:0; right:0; z-index:50;
+         display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+         padding:9px 12px calc(9px + env(safe-area-inset-top,0px));
+         background:rgba(15,20,32,.95); backdrop-filter:blur(8px);
+         border-bottom:1px solid #2a3450; }
+  .bar button { font-size:15px; padding:9px 16px; border:none; border-radius:999px;
+                background:var(--accent); color:#fff; cursor:pointer; font-weight:600; }
+  .bar button:active { transform:scale(.96); }
+  .bar select { font-size:14px; padding:7px 8px; border-radius:8px;
+                border:1px solid #2a3450; background:#13203a; color:var(--fg); }
+  .bar .state { font-size:12px; color:var(--muted); margin-left:auto; white-space:nowrap; }
+  .bar .state.on { color:#6ee7a8; }
+  .bar .toggle { font-size:12px; padding:6px 10px; background:#243354; }
+  .bar .toggle.off { background:#3a3a44; color:var(--muted); }
+  .wrap { max-width:760px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid #2a3450; border-radius:14px;
+          padding:16px 18px; }
+  .cue { border-radius:8px; padding:3px 9px; margin:2px -9px;
+         transition:background .25s, box-shadow .25s, color .25s; }
+  .cue.h1 { font-size:23px; font-weight:700; margin:2px 0 10px; }
+  .cue.h2 { font-size:18px; font-weight:700; color:#cfe0ff; margin:20px 0 7px;
+            border-left:4px solid var(--accent); border-radius:0 8px 8px 0; padding:4px 10px; }
+  .cue.li { position:relative; padding-left:22px; }
+  .cue.li:before { content:"•"; position:absolute; left:9px; color:var(--accent); }
+  .cue.quote { color:var(--muted); background:#13203a; border-left:4px solid #4f8cff; }
+  .cue.detail { color:var(--muted); font-size:.86em; line-height:1.6;
+                background:#13203a; border-left:2px solid #33456b; border-radius:0 6px 6px 0;
+                padding:5px 10px; margin:2px 0 9px 22px; }
+  .cue.detail a { color:#8ab4ff; text-decoration:none; border-bottom:1px dotted #8ab4ff; }
+  .cue.active { background:rgba(79,140,255,.22); box-shadow:inset 3px 0 0 var(--accent);
+                color:#fff; }
+  .src { color:var(--muted); font-size:.8em; opacity:.72; font-weight:400; }
+  .foot { color:var(--muted); font-size:12px; text-align:center; margin-top:18px; }
+  .overlay { display:none; position:fixed; inset:0; z-index:100;
+             flex-direction:column; align-items:center; justify-content:center; gap:16px;
+             background:rgba(15,20,32,.97); text-align:center; padding:24px; }
+  .overlay button { font-size:22px; padding:20px 46px; border:none; border-radius:999px;
+                    background:var(--accent); color:#fff; cursor:pointer; font-weight:700;
+                    box-shadow:0 8px 30px rgba(79,140,255,.45); }
+  .overlay small { color:var(--muted); font-size:13px; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+  <div class="overlay" id="overlay">
+    <button id="startBtn">语音版</button>
+    <small>打开即播 · 若被浏览器拦住，点屏幕任意处即可 · 播放时屏幕保持常亮</small>
+  </div>
+  <div class="bar">
+    <select id="rate" title="朗读语速">
+      <option value="0.85">0.85x</option>
+      <option value="1" selected>1.0x</option>
+      <option value="1.2">1.2x</option>
+      <option value="1.4">1.4x</option>
+    </select>
+    <button id="playBtn">语音版</button>
+    <button id="followBtn" class="toggle" title="文字跟随朗读滚动">跟随：开</button>
+    <span class="state" id="wakeState">屏幕常亮：待播放</span>
+  </div>
+  <div class="wrap">
+    <div class="card" id="content"><h1 class="cue h1" data-i="0">📈 财经早报 · 2026-12-26</h1>
+<h2 class="cue h2" data-i="1">💰 行情：美股指数 / 美元指数 / 黄金 / 数字货币 / 原油</h2>
+<div class="cue li" data-i="2">📊 <b>标普500</b>：7,430.93，+0.71%　<i>利好美股</i></div>
+<div class="cue li" data-i="3">📊 <b>纳斯达克</b>：25,187.15，+0.63%　<i>利好美股</i></div>
+<div class="cue li" data-i="4">💵 <b>美元指数 DXY</b>：106.06，+0.00%　<i>中性</i></div>
+<div class="cue li" data-i="5">🥇 <b>黄金 XAU/USD</b>：3,637 美元/盎司（≈ 781 元/克），+0.00%　<i>中性</i></div>
+<div class="cue li" data-i="6">₿ <b>比特币 BTC</b>：50,096 美元（≈ 334,599 元），+1.04%　<i>利好币价</i></div>
+<div class="cue li" data-i="7">⟠ <b>以太坊 ETH</b>：1,590 美元（≈ 10,620 元），+1.32%　<i>利好币价</i></div>
+<div class="cue li" data-i="8">🛢 <b>WTI 原油</b>：80.93 美元/桶，+0.00%　<i>中性</i></div>
+<div class="cue li" data-i="9">🛢 <b>布伦特原油</b>：88.22 美元/桶，+0.00%　<i>中性</i></div>
+<h2 class="cue h2" data-i="10">今日重点</h2>
+<div class="cue li" data-i="11">比特币触及5万美元，但Glassnode警告称市场可能尚未见底<span class="src">（来源：Cointelegraph）</span>。中性</div>
+<div class="cue p" data-i="12">Glassnode于12月22日发布的加密货币市场周度分析报告警告称，比特币（BTC）在近期低点41000美元附近的支撑位可能无法守住</div>
+<div class="cue p" data-i="13">自2018年以来经历了七次大幅暴跌之后，比特币通常会在大约两个月的时间内保持在首次低点的12%范围内。”报告继续写道</div>
+<div class="cue p" data-i="14">比特币目前处于第 17 天，因此很快可能会出现第一次突破</div>
+<div class="cue detail" data-i="14"><a href="https://cointelegraph.com/markets/bitcoin-taps-50k-glassnode-warns-market-bottom-may-not-be-in?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound" target="_blank" rel="noopener">原文1</a></div>
+<div class="cue li" data-i="16">随着圣诞行情持续，比特币在两周内首次触及5万美元<span class="src">（来源：Cointelegraph）</span>。中性</div>
+<div class="cue p" data-i="17">TradingView数据显示，BTC/USD在Bitstamp上达到50，200美元，创下自12月10日以来的最高水平</div>
+<div class="cue p" data-i="18">资料gView 上午9点，比特币当日上涨约1.3%</div>
+<div class="cue p" data-i="19">中国科技股为主的上证科创板50指数收盘下跌2.25%</div>
+<div class="cue detail" data-i="19"><a href="https://cointelegraph.com/markets/bitcoin-taps-50k-first-time-two-weeks-btc-price-santa-rally-holds?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound" target="_blank" rel="noopener">原文1</a></div>
+<div class="cue li" data-i="21">比特币ETF在平安夜吸引2.82亿美元资金，扭转了周度资金流出态势<span class="src">（来源：Cointelegraph）</span>。中性</div>
+<div class="cue p" data-i="22">美国现货比特币ETF在假期缩短的交易周结束时录得760万美元的净流入，此前投资者周一净流出近2.94亿美元</div>
+<div class="cue p" data-i="23">在截至上午6:59的24小时内，比特币（BTC）价格上涨4.5%</div>
+<div class="cue p" data-i="24">年度通胀率从10月的3.9%降至3.8%，仍接近美联储2%目标的两倍</div>
+<div class="cue detail" data-i="24"><a href="https://cointelegraph.com/news/bitcoin-etfs-281m-christmas-reverse-weekly-losses?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound" target="_blank" rel="noopener">原文1</a></div>
+<h2 class="cue h2" data-i="26">🏛 央行 / 政策 / 宏观数据</h2>
+<div class="cue li" data-i="27">北京：支持科创板“1+6”、创业板改革、再融资改革等政策在京落地见效<span class="src">（来源：长城证券-实时资讯）</span>。中性</div>
+<div class="cue p" data-i="28">中共北京市委金融委员会近日印发《北京市“十五五”时期金融业发展规划》，其中提出，支持科创板“1+6”、创业板改革、再融资改革等政策在京落地见效</div>
+<h2 class="cue h2" data-i="29">🥇 黄金 · 数字货币 · 大宗商品</h2>
+<div class="cue li" data-i="30">消息人士称，阿联酋“间谍酋长”放弃了特朗普家族拟议的加密货币银行49%的股份<span class="src">（来源：CNBC Tech）</span>。中性</div>
+<div class="cue p" data-i="31">阿联酋投资者得到了被称为“间谍酋长”的阿联酋高官的支持，他们也放弃了在控股公司中持有的49%股份</div>
+<div class="cue p" data-i="32">CNBC在8月份报道称，阿联酋投资者持有拟议银行控股公司的49%股份，该银行已获得初步批准</div>
+<div class="cue p" data-i="33">2025年1月，就在特朗普重返白宫的四天前，阿联酋投资者同意以5亿美元的价格收购World Liberty的股份</div>
+<div class="cue detail" data-i="33"><a href="https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html" target="_blank" rel="noopener">原文1</a></div>
+<div class="cue li" data-i="35">Lido运营商Launchnodes在发生安全漏洞后退出以太坊验证者<span class="src">（来源：Cointelegraph）</span>。中性</div>
+<div class="cue p" data-i="36">链上分析估计，持有2.89亿美元以太币的验证者在Lido披露漏洞前两天停止履行职责</div>
+<div class="cue p" data-i="37">据估计，这些验证者总共持有185，305枚以太币（ETH），价值约2.89亿美元</div>
+<div class="cue p" data-i="38">BlockPinned数据显示，周五协调世界时（UTC），在验证者仍处于离线状态的情况下，预计损失将以每天约19枚以太币的速度增加</div>
+<div class="cue detail" data-i="38"><a href="https://cointelegraph.com/news/lido-operator-launchnodes-exit-ethereum-validators-security-breach?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound" target="_blank" rel="noopener">原文1</a></div>
+<h2 class="cue h2" data-i="40">🛢 原油与能源</h2>
+<div class="cue li" data-i="41">随着全球紧张局势的缓和，比特币接近5万美元，但圣诞节行情面临风险<span class="src">（来源：Cointelegraph）</span>。利空币价</div>
+<div class="cue p" data-i="42">截至协调世界时15:12，比特币周四上涨5.9%，至49，756美元，而加密货币总市值在24小时内上涨3.3%，至1.78万亿美元</div>
+<div class="cue p" data-i="43">周四，布伦特原油期货价格下跌0.7%，至每桶90.02美元，而西德克萨斯中质原油（WTI）期货价格下跌1.2%，至每桶80.26美元</div>
+<div class="cue p" data-i="44">周三出现了一些投资者需求改善的迹象，美国现货比特币ETF在连续两天净流出后录得1980万美元的净流入</div>
+<div class="cue detail" data-i="44"><a href="https://cointelegraph.com/markets/bitcoin-nears-50k-as-global-tensions-ease-but-christmas-rally-faces-risks?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound" target="_blank" rel="noopener">原文1</a></div>
+<h2 class="cue h2" data-i="46">🇨🇳 A股与国内财经</h2>
+<div class="cue li" data-i="47">2026年港股IPO迎A+H大年 40家A股上市公司完成H股发行<span class="src">（来源：长城证券-实时资讯）</span>。中性</div>
+<div class="cue p" data-i="48">岁末之际，A+H储备梯队持续扩容</div>
+<div class="cue p" data-i="49">易点天下、龙迅半导体、拓普集团、聚和材料等近日公告H股发行获境外备案</div>
+<div class="cue p" data-i="50">富特科技于12月18日向港交所递交H股上市申请，正式启动A+H布局</div></div>
+    <audio id="player" src="briefing.mp3" preload="auto" autoplay playsinline webkit-playsinline controls style="width:100%;margin:14px 0 4px"></audio>
+    <div class="foot">女声朗读 · 每条概括都会播报 · 来源 / 原文链接不播报 · 当前条目高亮并自动滚动</div>
+  </div>
+<script>
+  var CUES = [{"i": 0, "start": 0.1, "end": 5.34}, {"i": 1, "start": 5.34, "end": 12.29}, {"i": 2, "start": 12.29, "end": 19.15}, {"i": 3, "start": 19.15, "end": 27.96}, {"i": 4, "start": 27.96, "end": 33.05}, {"i": 5, "start": 33.05, "end": 43.86}, {"i": 6, "start": 43.86, "end": 51.95}, {"i": 7, "start": 51.95, "end": 61.26}, {"i": 8, "start": 61.26, "end": 67.54}, {"i": 9, "start": 67.54, "end": 71.62}, {"i": 10, "start": 71.62, "end": 72.85}, {"i": 11, "start": 72.85, "end": 78.21}, {"i": 12, "start": 78.21, "end": 91.42}, {"i": 13, "start": 91.42, "end": 102.79}, {"i": 14, "start": 102.79, "end": 109.15}, {"i": 16, "start": 109.15, "end": 112.96}, {"i": 17, "start": 112.96, "end": 123.1}, {"i": 18, "start": 123.1, "end": 128.51}, {"i": 19, "start": 128.51, "end": 135.82}, {"i": 21, "start": 135.82, "end": 142.14}, {"i": 22, "start": 142.14, "end": 153.69}, {"i": 23, "start": 153.69, "end": 161.16}, {"i": 24, "start": 161.16, "end": 169.43}, {"i": 26, "start": 169.43, "end": 173.84}, {"i": 27, "start": 173.84, "end": 180.71}, {"i": 28, "start": 180.71, "end": 197.76}, {"i": 29, "start": 197.76, "end": 200.45}, {"i": 30, "start": 200.45, "end": 208.6}, {"i": 31, "start": 208.6, "end": 218.98}, {"i": 32, "start": 218.98, "end": 228.21}, {"i": 33, "start": 228.21, "end": 236.77}, {"i": 35, "start": 236.77, "end": 243.4}, {"i": 36, "start": 243.4, "end": 251.86}, {"i": 37, "start": 251.86, "end": 258.88}, {"i": 38, "start": 258.88, "end": 272.8}, {"i": 40, "start": 272.8, "end": 274.24}, {"i": 41, "start": 274.24, "end": 283.11}, {"i": 42, "start": 283.11, "end": 298.19}, {"i": 43, "start": 298.19, "end": 312.97}, {"i": 44, "start": 312.97, "end": 323.49}, {"i": 46, "start": 323.49, "end": 325.62}, {"i": 47, "start": 325.62, "end": 332.95}, {"i": 48, "start": 332.95, "end": 337.0}, {"i": 49, "start": 337.0, "end": 345.23}, {"i": 50, "start": 345.23, "end": 352.03}];
+  var player = document.getElementById('player');
+  var btn = document.getElementById('playBtn');
+  var rateSel = document.getElementById('rate');
+  var overlay = document.getElementById('overlay');
+  var startBtn = document.getElementById('startBtn');
+  var wakeState = document.getElementById('wakeState');
+  var followBtn = document.getElementById('followBtn');
+  var nodes = document.querySelectorAll('.cue');
+  var useAudio = !!player;
+  var follow = true, lastIdx = -1, wakeLock = null, nosleep = null;
+
+  // ---------- 屏幕常亮 ----------
+  function setState(txt, on) {
+    wakeState.textContent = '屏幕常亮：' + txt;
+    wakeState.className = 'state' + (on ? ' on' : '');
+  }
+  async function keepAwake(on) {
+    if (!on) {
+      if (wakeLock) { try { wakeLock.release(); } catch (e) {} wakeLock = null; }
+      if (nosleep) { try { nosleep.pause(); } catch (e) {} }
+      setState('已关闭', false);
+      return;
+    }
+    // 标准方案：Screen Wake Lock API（Android Chrome / Edge、Safari 16.4+）
+    if ('wakeLock' in navigator) {
+      try {
+        if (!wakeLock) {
+          wakeLock = await navigator.wakeLock.request('screen');
+          wakeLock.addEventListener('release', function () { wakeLock = null; });
+        }
+        setState('已开启', true);
+        return;
+      } catch (e) { /* 落到兜底方案 */ }
+    }
+    // 兜底：iOS 老版本用 1px 静音视频循环阻止锁屏
+    try {
+      if (!nosleep) {
+        var c = document.createElement('canvas'); c.width = c.height = 1;
+        c.getContext('2d').fillRect(0, 0, 1, 1);
+        nosleep = document.createElement('video');
+        nosleep.setAttribute('playsinline', ''); nosleep.muted = true;
+        nosleep.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none';
+        nosleep.srcObject = c.captureStream(1);
+        document.body.appendChild(nosleep);
+      }
+      nosleep.play().catch(function () {});
+      setState('已开启(兼容)', true);
+    } catch (e) { setState('浏览器不支持', false); }
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') {
+      var playing = useAudio ? !player.paused : false;
+      if (playing) keepAwake(true);
+    }
+  });
+
+  // ---------- 文字同步高亮 ----------
+  function highlight() {
+    if (!CUES.length || !useAudio) return;
+    var t = player.currentTime, idx = -1;
+    for (var i = 0; i < CUES.length; i++) {
+      if (t >= CUES[i].start && t < CUES[i].end) { idx = CUES[i].i; break; }
+    }
+    if (idx < 0 && t >= CUES[CUES.length - 1].end) idx = CUES[CUES.length - 1].i;
+    if (idx === lastIdx) return;
+    lastIdx = idx;
+    for (var j = 0; j < nodes.length; j++) {
+      nodes[j].classList.toggle('active', +nodes[j].dataset.i === idx);
+    }
+    if (follow && idx >= 0) {
+      var el = document.querySelector('.cue.active');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+  followBtn.onclick = function () {
+    follow = !follow;
+    followBtn.textContent = '跟随：' + (follow ? '开' : '关');
+    followBtn.className = 'toggle' + (follow ? '' : ' off');
+  };
+
+  if (useAudio) {
+    player.addEventListener('timeupdate', highlight);
+    player.onplay = function () { btn.textContent = '⏸ 暂停'; keepAwake(true); };
+    player.onpause = function () { btn.textContent = '语音版'; keepAwake(false); };
+    player.onended = function () { btn.textContent = '语音版'; keepAwake(false); };
+    btn.onclick = function () { player.paused ? player.play() : player.pause(); };
+    rateSel.onchange = function () { player.playbackRate = parseFloat(rateSel.value); };
+    if (startBtn) startBtn.onclick = function () {
+      player.playbackRate = parseFloat(rateSel.value);
+      try { player.play(); } catch (e) {}
+      overlay.style.display = 'none'; keepAwake(true);
+    };
+    // 打开即播：微信 / iOS 对有声自动播放有系统限制，做三层兜底
+    // ① 直接播 ② 微信 JSBridge 就绪回调里播 ③ 首次触屏/点击任意处播
+    var started = false;
+    function hideOverlay() { overlay.style.display = 'none'; }
+    function tryPlay() {
+      if (started) return;
+      player.playbackRate = parseFloat(rateSel.value);
+      var p;
+      try { p = player.play(); } catch (e) { return; }
+      if (p && p.then) {
+        p.then(function () {
+          started = true; hideOverlay(); keepAwake(true);
+          document.removeEventListener('touchstart', onGesture);
+          document.removeEventListener('click', onGesture);
+        }).catch(function () {
+          setTimeout(function () { if (!started) overlay.style.display = 'flex'; }, 600);
+        });
+      } else {
+        started = true; hideOverlay(); keepAwake(true);
+      }
+    }
+    function onGesture() { tryPlay(); }
+    document.addEventListener('touchstart', onGesture, { passive: true });
+    document.addEventListener('click', onGesture, { passive: true });
+    overlay.addEventListener('touchstart', function (e) { e.stopPropagation(); tryPlay(); }, { passive: true });
+    overlay.addEventListener('click', function (e) { e.stopPropagation(); tryPlay(); });
+    window.addEventListener('load', function () {
+      setTimeout(tryPlay, 100);
+      if (typeof WeixinJSBridge !== 'undefined' && WeixinJSBridge.invoke) {
+        WeixinJSBridge.invoke('getNetworkType', {}, function () { tryPlay(); });
+      } else {
+        document.addEventListener('WeixinJSBridgeReady', function () {
+          try { WeixinJSBridge.invoke('getNetworkType', {}, function () { tryPlay(); }); } catch (e) {}
+        });
+      }
+      setTimeout(function () { if (!started && player.paused) overlay.style.display = 'flex'; }, 900);
+    });
+  } else {
+    // 兜底：浏览器自带朗读（无 mp3 时）
+    var synth = window.speechSynthesis, utter = null, playing = false;
+    function pickVoice() {
+      var vs = synth.getVoices();
+      for (var i = 0; i < vs.length; i++)
+        if (/zh|cmn|Chinese/i.test(vs[i].lang + vs[i].name)) return vs[i];
+      return null;
+    }
+    function start() {
+      var lines = [];
+      for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i].classList.contains('detail')) continue;
+        var clone = nodes[i].cloneNode(true);
+        var s = clone.querySelector('.src'); if (s) s.remove();
+        lines.push(clone.textContent.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim());
+      }
+      utter = new SpeechSynthesisUtterance(lines.filter(Boolean).join('。'));
+      utter.lang = 'zh-CN'; utter.rate = parseFloat(rateSel.value);
+      var v = pickVoice(); if (v) utter.voice = v;
+      utter.onend = utter.onerror = function () { playing = false; btn.textContent = '语音版'; keepAwake(false); };
+      synth.cancel(); synth.speak(utter);
+      playing = true; btn.textContent = '⏸ 暂停'; keepAwake(true);
+    }
+    btn.onclick = function () {
+      if (!synth) { alert('当前浏览器不支持语音朗读'); return; }
+      if (playing) { synth.pause(); playing = false; btn.textContent = '▶️ 继续'; keepAwake(false); return; }
+      if (synth.paused && utter) { synth.resume(); playing = true; keepAwake(true); return; }
+      start();
+    };
+    if (startBtn) startBtn.onclick = function () { try { start(); } catch (e) {} overlay.style.display = 'none'; };
+    if (synth) synth.onvoiceschanged = pickVoice;
+    window.addEventListener('load', function () {
+      if (synth) { try { start(); } catch (e) {} }
+      setTimeout(function () { if (!playing) overlay.style.display = 'flex'; }, 600);
+    });
+  }
+</script>
+</body>
+</html>
