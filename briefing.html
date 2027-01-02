@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>📈 财经晚报 · 2027-01-03</title>
+<style>
+  :root { --bg:#0f1420; --card:#1a2233; --fg:#e8edf5; --muted:#9aa7bd; --accent:#4f8cff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+         line-height:1.75; padding:60px 14px 90px; -webkit-text-size-adjust:100%; }
+  .bar { position:fixed; top:0; left:0; right:0; z-index:50;
+         display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+         padding:9px 12px calc(9px + env(safe-area-inset-top,0px));
+         background:rgba(15,20,32,.95); backdrop-filter:blur(8px);
+         border-bottom:1px solid #2a3450; }
+  .bar button { font-size:15px; padding:9px 16px; border:none; border-radius:999px;
+                background:var(--accent); color:#fff; cursor:pointer; font-weight:600; }
+  .bar button:active { transform:scale(.96); }
+  .bar select { font-size:14px; padding:7px 8px; border-radius:8px;
+                border:1px solid #2a3450; background:#13203a; color:var(--fg); }
+  .bar .state { font-size:12px; color:var(--muted); margin-left:auto; white-space:nowrap; }
+  .bar .state.on { color:#6ee7a8; }
+  .bar .toggle { font-size:12px; padding:6px 10px; background:#243354; }
+  .bar .toggle.off { background:#3a3a44; color:var(--muted); }
+  .wrap { max-width:760px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid #2a3450; border-radius:14px;
+          padding:16px 18px; }
+  .cue { border-radius:8px; padding:3px 9px; margin:2px -9px;
+         transition:background .25s, box-shadow .25s, color .25s; }
+  .cue.h1 { font-size:23px; font-weight:700; margin:2px 0 10px; }
+  .cue.h2 { font-size:18px; font-weight:700; color:#cfe0ff; margin:20px 0 7px;
+            border-left:4px solid var(--accent); border-radius:0 8px 8px 0; padding:4px 10px; }
+  .cue.li { position:relative; padding-left:22px; }
+  .cue.li:before { content:"•"; position:absolute; left:9px; color:var(--accent); }
+  .cue.quote { color:var(--muted); background:#13203a; border-left:4px solid #4f8cff; }
+  .cue.detail { color:var(--muted); font-size:.86em; line-height:1.6;
+                background:#13203a; border-left:2px solid #33456b; border-radius:0 6px 6px 0;
+                padding:5px 10px; margin:2px 0 9px 22px; }
+  .cue.detail a { color:#8ab4ff; text-decoration:none; border-bottom:1px dotted #8ab4ff; }
+  .cue.active { background:rgba(79,140,255,.22); box-shadow:inset 3px 0 0 var(--accent);
+                color:#fff; }
+  .src { color:var(--muted); font-size:.8em; opacity:.72; font-weight:400; }
+  .foot { color:var(--muted); font-size:12px; text-align:center; margin-top:18px; }
+  .overlay { display:none; position:fixed; inset:0; z-index:100;
+             flex-direction:column; align-items:center; justify-content:center; gap:16px;
+             background:rgba(15,20,32,.97); text-align:center; padding:24px; }
+  .overlay button { font-size:22px; padding:20px 46px; border:none; border-radius:999px;
+                    background:var(--accent); color:#fff; cursor:pointer; font-weight:700;
+                    box-shadow:0 8px 30px rgba(79,140,255,.45); }
+  .overlay small { color:var(--muted); font-size:13px; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+  <div class="overlay" id="overlay">
+    <button id="startBtn">语音版</button>
+    <small>打开即播 · 若被浏览器拦住，点屏幕任意处即可 · 播放时屏幕保持常亮</small>
+  </div>
+  <div class="bar">
+    <select id="rate" title="朗读语速">
+      <option value="0.85">0.85x</option>
+      <option value="1" selected>1.0x</option>
+      <option value="1.2">1.2x</option>
+      <option value="1.4">1.4x</option>
+    </select>
+    <button id="playBtn">语音版</button>
+    <button id="followBtn" class="toggle" title="文字跟随朗读滚动">跟随：开</button>
+    <span class="state" id="wakeState">屏幕常亮：待播放</span>
+  </div>
+  <div class="wrap">
+    <div class="card" id="content"><h1 class="cue h1" data-i="0">📈 财经晚报 · 2027-01-03</h1>
+<h2 class="cue h2" data-i="1">💰 行情：美股指数 / 美元指数 / 黄金 / 数字货币 / 原油</h2>
+<div class="cue li" data-i="2">📊 <b>标普500</b>：7,265.61，-0.90%　<i>利空美股</i></div>
+<div class="cue li" data-i="3">📊 <b>纳斯达克</b>：24,493.17，-0.96%　<i>利空美股</i></div>
+<div class="cue li" data-i="4">💵 <b>美元指数 DXY</b>：107.45，+0.01%　<i>美元走强</i></div>
+<div class="cue li" data-i="5">🥇 <b>黄金 XAU/USD</b>：3,578 美元/盎司（≈ 767 元/克），+0.00%　<i>中性</i></div>
+<div class="cue li" data-i="6">₿ <b>比特币 BTC</b>：47,285 美元（≈ 315,228 元），-3.50%　<i>利空币价</i></div>
+<div class="cue li" data-i="7">⟠ <b>以太坊 ETH</b>：1,503 美元（≈ 10,018 元），-6.74%　<i>利空币价</i></div>
+<div class="cue li" data-i="8">🛢 <b>WTI 原油</b>：80.64 美元/桶，+5.61%　<i>利多油价</i></div>
+<div class="cue li" data-i="9">🛢 <b>布伦特原油</b>：90.26 美元/桶，+7.04%　<i>利多油价</i></div>
+<h2 class="cue h2" data-i="10">今日重点</h2>
+<div class="cue li" data-i="11">随着投资者撤资73亿美元，美国比特币ETF出现首个年度净流出<span class="src">（来源：Cointelegraph）</span>。中性</div>
+<div class="cue p" data-i="12">美国现货比特币ETF在2023年最后一个交易周吸引了1.559亿美元的资金，结束了比特币价格下跌超过43%的一年</div>
+<div class="cue p" data-i="13">投资者在除夕净赎回3240万美元，其中2570万美元来自FBTC，670万美元来自IBIT</div>
+<div class="cue p" data-i="14">相关：Strategy暂停购买比特币，回购2.43亿美元的STRC股份。比特币（BTC）价格在12月下跌超过17%，在……下跌超过43%</div>
+<div class="cue detail" data-i="14"><a href="https://cointelegraph.com/news/bitcoin-etfs-2026-first-year-net-sales?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound" target="_blank" rel="noopener">原文1</a></div>
+<div class="cue li" data-i="16">比特币在2027年初低于5万美元，经济学家警告称存在熟悉的风险<span class="src">（来源：Cointelegraph）</span>。利空币价</div>
+<div class="cue p" data-i="17">比特币在 2026 年结束前仅数小时就跌破 50，000 美元，全年收盘下跌 43.6%，仅 12 月份就下跌了 17.2%</div>
+<div class="cue p" data-i="18">周五，比特币（BTC）的交易价格低于50，000美元，原因是交易者正在消化2023年底最后时刻的突破失败</div>
+<div class="cue p" data-i="19">BTC/USD 在 2023 年收盘下跌 43.6%，其中包括 12 月份 17.2% 的跌幅</div>
+<div class="cue detail" data-i="19"><a href="https://cointelegraph.com/markets/bitcoin-starts-2027-50k-analyst-warns-old-macro-risks?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound" target="_blank" rel="noopener">原文1</a></div>
+<div class="cue li" data-i="21">PeckShield表示，12月份的加密货币黑客攻击损失下降25%，至2.06亿美元<span class="src">（来源：Cointelegraph）</span>。利空币价</div>
+<div class="cue p" data-i="22">由人工智能生成、经编辑审核的加密货币黑客攻击在12月份的86起重大事件中造成约2.061亿美元的损失，比11月份的损失额下降了约25%</div>
+<div class="cue p" data-i="23">PeckShield的数据显示，Coinbase的圣诞节黑客攻击是12月最大的案件，涉案金额约8000万美元</div>
+<div class="cue p" data-i="24">PeckShield周五表示，Coinbase事件“目前在2026年最大的加密货币黑客攻击事件中排名第9”。不过，周三Cointelegraph曾报道称</div>
+<div class="cue detail" data-i="24"><a href="https://cointelegraph.com/news/december-crypto-hack-losses-fall-25-to-206m-peckshield-says?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound" target="_blank" rel="noopener">原文1</a></div>
+<h2 class="cue h2" data-i="26">🥇 黄金 · 数字货币 · 大宗商品</h2>
+<div class="cue li" data-i="27">2027年，人工智能与加密货币的结合：炒作之外，需求在哪里？<span class="src">（来源：Cointelegraph）</span>。中性</div>
+<div class="cue p" data-i="28">在截至9月的16个月中，所分析的付款中超过87%的金额为10美分或以下</div>
+<div class="cue p" data-i="29">展望 2027 年，行业专家预计人工智能将在交易和支付领域发挥更大作用，而区块链则有望为人工智能基础设施提供资金支持</div>
+<div class="cue p" data-i="30">2026年前九个月的月交易额降至100万至200万美元之间，而2025年末的月交易额超过500万美元</div>
+<div class="cue detail" data-i="30"><a href="https://cointelegraph.com/magazine/ai-crypto-2027-what-works-beyond-hype?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound" target="_blank" rel="noopener">原文1</a></div>
+<div class="cue li" data-i="32">2026年加密货币领域最重大的预测失误在哪里<span class="src">（来源：Cointelegraph）</span>。中性</div>
+<div class="cue p" data-i="33">相反，比特币从年初的约87，500美元跌至12月初的约41，000美元低点，2026年收盘时下跌43.6%</div>
+<div class="cue p" data-i="34">币安联合创始人赵长鹏预测比特币将在2026年迎来超级周期</div>
+<div class="cue p" data-i="35">在其2027年展望中，Coinbase指出，虽然比特币2025年见顶的时间与此前的周期非常吻合</div>
+<div class="cue detail" data-i="35"><a href="https://cointelegraph.com/magazine/where-cryptos-biggest-predictions-went-wrong-2026?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound" target="_blank" rel="noopener">原文1</a></div>
+<h2 class="cue h2" data-i="37">🇨🇳 A股与国内财经</h2>
+<div class="cue li" data-i="38">3家科创板公司提前预告2026年业绩，下周2股解禁比例超50%<span class="src">（来源：长城证券-实时资讯）</span>。中性</div>
+<div class="cue p" data-i="39">3家科创板公司预告全年业绩 据证券时报·数据宝统计，目前有3家科创板公司提前对2026年业绩进行预告</div>
+<div class="cue li" data-i="40">3天2个“20cm”涨停，688561，提示风险<span class="src">（来源：长城证券-实时资讯）</span>。利空A股</div>
+<div class="cue p" data-i="41">股价大涨后，奇安信-U公告称AI安全产品收入占比较小</div>
+<div class="cue p" data-i="42">2026年12月31日，奇安信-U(688561)再次“20cm”涨停，报47.45元/股，实现3天2板，总市值约为324亿元</div></div>
+    <audio id="player" src="briefing.mp3" preload="auto" autoplay playsinline webkit-playsinline controls style="width:100%;margin:14px 0 4px"></audio>
+    <div class="foot">女声朗读 · 每条概括都会播报 · 来源 / 原文链接不播报 · 当前条目高亮并自动滚动</div>
+  </div>
+<script>
+  var CUES = [{"i": 0, "start": 0.1, "end": 4.15}, {"i": 1, "start": 4.15, "end": 11.86}, {"i": 2, "start": 11.86, "end": 19.01}, {"i": 3, "start": 19.01, "end": 27.76}, {"i": 4, "start": 27.76, "end": 33.76}, {"i": 5, "start": 33.76, "end": 44.9}, {"i": 6, "start": 44.9, "end": 52.99}, {"i": 7, "start": 52.99, "end": 61.62}, {"i": 8, "start": 61.62, "end": 68.38}, {"i": 9, "start": 68.38, "end": 75.58}, {"i": 10, "start": 75.58, "end": 76.27}, {"i": 11, "start": 76.27, "end": 82.88}, {"i": 12, "start": 82.88, "end": 95.47}, {"i": 13, "start": 95.47, "end": 104.72}, {"i": 14, "start": 104.72, "end": 120.31}, {"i": 16, "start": 120.31, "end": 128.35}, {"i": 17, "start": 128.35, "end": 140.54}, {"i": 18, "start": 140.54, "end": 151.62}, {"i": 19, "start": 151.62, "end": 159.65}, {"i": 21, "start": 159.65, "end": 170.61}, {"i": 22, "start": 170.61, "end": 183.2}, {"i": 23, "start": 183.2, "end": 190.99}, {"i": 24, "start": 190.99, "end": 205.86}, {"i": 26, "start": 205.86, "end": 208.89}, {"i": 27, "start": 208.89, "end": 215.19}, {"i": 28, "start": 215.19, "end": 223.54}, {"i": 29, "start": 223.54, "end": 234.56}, {"i": 30, "start": 234.56, "end": 244.05}, {"i": 32, "start": 244.05, "end": 248.79}, {"i": 33, "start": 248.79, "end": 259.71}, {"i": 34, "start": 259.71, "end": 266.4}, {"i": 35, "start": 266.4, "end": 273.68}, {"i": 37, "start": 273.68, "end": 275.81}, {"i": 38, "start": 275.81, "end": 283.49}, {"i": 39, "start": 283.49, "end": 294.27}, {"i": 40, "start": 294.27, "end": 301.9}, {"i": 41, "start": 301.9, "end": 307.93}, {"i": 42, "start": 307.93, "end": 321.65}];
+  var player = document.getElementById('player');
+  var btn = document.getElementById('playBtn');
+  var rateSel = document.getElementById('rate');
+  var overlay = document.getElementById('overlay');
+  var startBtn = document.getElementById('startBtn');
+  var wakeState = document.getElementById('wakeState');
+  var followBtn = document.getElementById('followBtn');
+  var nodes = document.querySelectorAll('.cue');
+  var useAudio = !!player;
+  var follow = true, lastIdx = -1, wakeLock = null, nosleep = null;
+
+  // ---------- 屏幕常亮 ----------
+  function setState(txt, on) {
+    wakeState.textContent = '屏幕常亮：' + txt;
+    wakeState.className = 'state' + (on ? ' on' : '');
+  }
+  async function keepAwake(on) {
+    if (!on) {
+      if (wakeLock) { try { wakeLock.release(); } catch (e) {} wakeLock = null; }
+      if (nosleep) { try { nosleep.pause(); } catch (e) {} }
+      setState('已关闭', false);
+      return;
+    }
+    // 标准方案：Screen Wake Lock API（Android Chrome / Edge、Safari 16.4+）
+    if ('wakeLock' in navigator) {
+      try {
+        if (!wakeLock) {
+          wakeLock = await navigator.wakeLock.request('screen');
+          wakeLock.addEventListener('release', function () { wakeLock = null; });
+        }
+        setState('已开启', true);
+        return;
+      } catch (e) { /* 落到兜底方案 */ }
+    }
+    // 兜底：iOS 老版本用 1px 静音视频循环阻止锁屏
+    try {
+      if (!nosleep) {
+        var c = document.createElement('canvas'); c.width = c.height = 1;
+        c.getContext('2d').fillRect(0, 0, 1, 1);
+        nosleep = document.createElement('video');
+        nosleep.setAttribute('playsinline', ''); nosleep.muted = true;
+        nosleep.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none';
+        nosleep.srcObject = c.captureStream(1);
+        document.body.appendChild(nosleep);
+      }
+      nosleep.play().catch(function () {});
+      setState('已开启(兼容)', true);
+    } catch (e) { setState('浏览器不支持', false); }
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') {
+      var playing = useAudio ? !player.paused : false;
+      if (playing) keepAwake(true);
+    }
+  });
+
+  // ---------- 文字同步高亮 ----------
+  function highlight() {
+    if (!CUES.length || !useAudio) return;
+    var t = player.currentTime, idx = -1;
+    for (var i = 0; i < CUES.length; i++) {
+      if (t >= CUES[i].start && t < CUES[i].end) { idx = CUES[i].i; break; }
+    }
+    if (idx < 0 && t >= CUES[CUES.length - 1].end) idx = CUES[CUES.length - 1].i;
+    if (idx === lastIdx) return;
+    lastIdx = idx;
+    for (var j = 0; j < nodes.length; j++) {
+      nodes[j].classList.toggle('active', +nodes[j].dataset.i === idx);
+    }
+    if (follow && idx >= 0) {
+      var el = document.querySelector('.cue.active');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+  followBtn.onclick = function () {
+    follow = !follow;
+    followBtn.textContent = '跟随：' + (follow ? '开' : '关');
+    followBtn.className = 'toggle' + (follow ? '' : ' off');
+  };
+
+  if (useAudio) {
+    player.addEventListener('timeupdate', highlight);
+    player.onplay = function () { btn.textContent = '⏸ 暂停'; keepAwake(true); };
+    player.onpause = function () { btn.textContent = '语音版'; keepAwake(false); };
+    player.onended = function () { btn.textContent = '语音版'; keepAwake(false); };
+    btn.onclick = function () { player.paused ? player.play() : player.pause(); };
+    rateSel.onchange = function () { player.playbackRate = parseFloat(rateSel.value); };
+    if (startBtn) startBtn.onclick = function () {
+      player.playbackRate = parseFloat(rateSel.value);
+      try { player.play(); } catch (e) {}
+      overlay.style.display = 'none'; keepAwake(true);
+    };
+    // 打开即播：微信 / iOS 对有声自动播放有系统限制，做三层兜底
+    // ① 直接播 ② 微信 JSBridge 就绪回调里播 ③ 首次触屏/点击任意处播
+    var started = false;
+    function hideOverlay() { overlay.style.display = 'none'; }
+    function tryPlay() {
+      if (started) return;
+      player.playbackRate = parseFloat(rateSel.value);
+      var p;
+      try { p = player.play(); } catch (e) { return; }
+      if (p && p.then) {
+        p.then(function () {
+          started = true; hideOverlay(); keepAwake(true);
+          document.removeEventListener('touchstart', onGesture);
+          document.removeEventListener('click', onGesture);
+        }).catch(function () {
+          setTimeout(function () { if (!started) overlay.style.display = 'flex'; }, 600);
+        });
+      } else {
+        started = true; hideOverlay(); keepAwake(true);
+      }
+    }
+    function onGesture() { tryPlay(); }
+    document.addEventListener('touchstart', onGesture, { passive: true });
+    document.addEventListener('click', onGesture, { passive: true });
+    overlay.addEventListener('touchstart', function (e) { e.stopPropagation(); tryPlay(); }, { passive: true });
+    overlay.addEventListener('click', function (e) { e.stopPropagation(); tryPlay(); });
+    window.addEventListener('load', function () {
+      setTimeout(tryPlay, 100);
+      if (typeof WeixinJSBridge !== 'undefined' && WeixinJSBridge.invoke) {
+        WeixinJSBridge.invoke('getNetworkType', {}, function () { tryPlay(); });
+      } else {
+        document.addEventListener('WeixinJSBridgeReady', function () {
+          try { WeixinJSBridge.invoke('getNetworkType', {}, function () { tryPlay(); }); } catch (e) {}
+        });
+      }
+      setTimeout(function () { if (!started && player.paused) overlay.style.display = 'flex'; }, 900);
+    });
+  } else {
+    // 兜底：浏览器自带朗读（无 mp3 时）
+    var synth = window.speechSynthesis, utter = null, playing = false;
+    function pickVoice() {
+      var vs = synth.getVoices();
+      for (var i = 0; i < vs.length; i++)
+        if (/zh|cmn|Chinese/i.test(vs[i].lang + vs[i].name)) return vs[i];
+      return null;
+    }
+    function start() {
+      var lines = [];
+      for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i].classList.contains('detail')) continue;
+        var clone = nodes[i].cloneNode(true);
+        var s = clone.querySelector('.src'); if (s) s.remove();
+        lines.push(clone.textContent.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim());
+      }
+      utter = new SpeechSynthesisUtterance(lines.filter(Boolean).join('。'));
+      utter.lang = 'zh-CN'; utter.rate = parseFloat(rateSel.value);
+      var v = pickVoice(); if (v) utter.voice = v;
+      utter.onend = utter.onerror = function () { playing = false; btn.textContent = '语音版'; keepAwake(false); };
+      synth.cancel(); synth.speak(utter);
+      playing = true; btn.textContent = '⏸ 暂停'; keepAwake(true);
+    }
+    btn.onclick = function () {
+      if (!synth) { alert('当前浏览器不支持语音朗读'); return; }
+      if (playing) { synth.pause(); playing = false; btn.textContent = '▶️ 继续'; keepAwake(false); return; }
+      if (synth.paused && utter) { synth.resume(); playing = true; keepAwake(true); return; }
+      start();
+    };
+    if (startBtn) startBtn.onclick = function () { try { start(); } catch (e) {} overlay.style.display = 'none'; };
+    if (synth) synth.onvoiceschanged = pickVoice;
+    window.addEventListener('load', function () {
+      if (synth) { try { start(); } catch (e) {} }
+      setTimeout(function () { if (!playing) overlay.style.display = 'flex'; }, 600);
+    });
+  }
+</script>
+</body>
+</html>
